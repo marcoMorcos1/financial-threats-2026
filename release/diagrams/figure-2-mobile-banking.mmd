@@ -1,0 +1,53 @@
+flowchart TB
+  classDef ext fill:#f2f2f2,stroke:#555,color:#111
+  classDef proc fill:#e8f0fe,stroke:#1a56db,color:#111
+  classDef store fill:#fff4e5,stroke:#b45309,color:#111
+
+  subgraph TB1["TB1: Customer's phone (OS and other apps)"]
+    direction TB
+    CUST["Customer"]:::ext
+    OTH["Other apps, incl. possible malware"]:::ext
+    APP(["Mobile banking app + embedded SDKs"]):::proc
+    KS[("On-device keystore")]:::store
+  end
+
+  STORE["App stores"]:::ext
+
+  subgraph TB2["TB2: Internet to bank edge"]
+    direction TB
+    GW(["API gateway + WAF + bot defense"]):::proc
+  end
+
+  subgraph BANK["Bank mobile backend"]
+    direction TB
+    AUTH(["Auth server + device registration"]):::proc
+    BFF(["Mobile backend API"]):::proc
+    RISK(["Fraud + device-risk engine"]):::proc
+    NTF(["Notification service"]):::proc
+  end
+
+  subgraph TB3["TB3: Third parties"]
+    direction TB
+    SDKV["SDK vendors: analytics, device risk"]:::ext
+    SMS["SMS / push provider"]:::ext
+  end
+
+  subgraph TB4["TB4: Core banking integration"]
+    direction TB
+    INT(["Integration layer"]):::proc
+    CORE[("Core banking system")]:::store
+  end
+
+  STORE -->|"F1 install"| APP
+  CUST --> APP
+  OTH -.->|"F2 overlays, accessibility"| APP
+  APP --- KS
+  APP -->|"F3 login, payments"| GW
+  GW -->|"F4"| AUTH
+  GW -->|"F4"| BFF
+  BFF -->|"F5 scoring"| RISK
+  APP -->|"F6 telemetry"| SDKV
+  NTF -->|"F7 OTP, alerts"| SMS
+  SMS -->|"F7"| CUST
+  BFF -->|"F8 transfers, balances"| INT
+  INT --- CORE

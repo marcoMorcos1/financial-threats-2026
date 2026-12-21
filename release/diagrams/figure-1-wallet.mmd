@@ -1,0 +1,64 @@
+flowchart TB
+  classDef ext fill:#f2f2f2,stroke:#555,color:#111
+  classDef proc fill:#e8f0fe,stroke:#1a56db,color:#111
+  classDef store fill:#fff4e5,stroke:#b45309,color:#111
+
+  CUST["Customer + wallet app"]:::ext
+
+  subgraph TB1["TB1: Internet to cloud edge"]
+    GW(["API gateway + WAF"]):::proc
+  end
+
+  subgraph CLOUD["Cloud app zone"]
+    direction TB
+    IDS(["Identity service"]):::proc
+    ONB(["Onboarding service"]):::proc
+    SVC(["Payments, cards, bills services"]):::proc
+    FRD(["Fraud engine"]):::proc
+    NTF(["Notification service"]):::proc
+    BO(["Back-office portal"]):::proc
+    CDB[("Customer database")]:::store
+  end
+
+  subgraph TB2["TB2: Third-party providers"]
+    direction TB
+    KYC["KYC vendor"]:::ext
+    CPR["Card processor + billing aggregator"]:::ext
+    SMS["SMS / push provider"]:::ext
+  end
+
+  subgraph TB3["TB3: Own data center"]
+    direction TB
+    LED[("Core ledger")]:::store
+    CON(["Payment network connector + HSM"]):::proc
+  end
+
+  IPN["National instant payment network"]:::ext
+
+  subgraph TB4["TB4: Build and admin plane"]
+    direction TB
+    STAFF["Support / ops staff"]:::ext
+    WIDP(["Workforce IdP + MFA"]):::proc
+    DEV["Developers"]:::ext
+    CI(["Repo + CI/CD + registry"]):::proc
+  end
+
+  CUST -->|"F1"| GW
+  GW -->|"F2"| IDS
+  GW -->|"F3"| SVC
+  GW -->|"F3"| ONB
+  ONB <-->|"F4"| KYC
+  SVC <-->|"F5, F6"| CPR
+  NTF -->|"F7"| SMS
+  SVC -->|"F8"| LED
+  LED --- CON
+  CON <-->|"F9"| IPN
+  SVC -->|"F10"| FRD
+  IDS --> NTF
+  IDS --- CDB
+  ONB --- CDB
+  STAFF -->|"F11"| WIDP
+  WIDP --> BO
+  BO -->|"F11"| IDS
+  DEV -->|"F12"| CI
+  CI -->|"F12 deploy"| SVC

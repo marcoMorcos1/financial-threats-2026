@@ -1,0 +1,63 @@
+flowchart TB
+  classDef ext fill:#f2f2f2,stroke:#555,color:#111
+  classDef proc fill:#e8f0fe,stroke:#1a56db,color:#111
+  classDef store fill:#fff4e5,stroke:#b45309,color:#111
+
+  subgraph TB1["TB1: Channels"]
+    direction TB
+    DIG(["Mobile + internet banking backends"]):::proc
+    BR(["Branch / teller systems"]):::proc
+    ATM(["Card and ATM switch"]):::proc
+  end
+
+  subgraph CORE["Core zone"]
+    direction TB
+    INT(["Integration layer"]):::proc
+    CBS(["Core banking system"]):::proc
+    DB[("Core database: accounts, ledger")]:::store
+    PH(["Payment hub"]):::proc
+    HSM(["HSM"]):::proc
+  end
+
+  subgraph TB2["TB2: Payment operations zone"]
+    direction TB
+    OPS["Payment operators"]:::ext
+    JMP(["Jump hosts + privileged access"]):::proc
+    MSG(["Payment messaging gateway"]):::proc
+  end
+
+  subgraph CORP["Corporate IT network"]
+    direction TB
+    STAFF["Staff: email, web, office apps"]:::ext
+  end
+
+  subgraph TB3["TB3: External payment networks"]
+    direction TB
+    INTL["International payment messaging network"]:::ext
+    RTGS["Central bank settlement and clearing"]:::ext
+  end
+
+  subgraph TB4["TB4: Batch, files and reconciliation"]
+    direction TB
+    MFT(["Managed file transfer"]):::proc
+    REC(["Reconciliation system"]):::proc
+    DWH[("Data warehouse")]:::store
+  end
+
+  DIG -->|"F1"| INT
+  BR -->|"F1"| INT
+  ATM -->|"F1"| INT
+  INT --> CBS
+  CBS --- DB
+  CBS -->|"F2"| PH
+  PH --- HSM
+  STAFF -->|"F3 operator login"| JMP
+  OPS --> JMP
+  JMP -->|"F4"| MSG
+  PH -->|"F5 payment messages"| MSG
+  MSG <-->|"F6"| INTL
+  PH <-->|"F7"| RTGS
+  CBS -->|"F8 end-of-day files"| MFT
+  MFT --> REC
+  MFT --> DWH
+  INTL -.->|"F9 statements"| REC

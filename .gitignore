@@ -1,0 +1,14 @@
+# OS and editor clutter
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+__pycache__/
+
+# PDFs stay out of git: the report PDF goes on the GitHub release page,
+# and the CBE framework PDF may not be redistributed
+*.pdf
+
+# Private working notes (drafts, review log, leads, open items)
+notes/
+plan.md

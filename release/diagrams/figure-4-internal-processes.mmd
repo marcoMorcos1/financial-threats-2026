@@ -1,0 +1,53 @@
+flowchart TB
+  classDef ext fill:#f2f2f2,stroke:#555,color:#111
+  classDef proc fill:#e8f0fe,stroke:#1a56db,color:#111
+  classDef store fill:#fff4e5,stroke:#b45309,color:#111
+
+  subgraph TB1["TB1: Outside parties to staff"]
+    direction TB
+    VEN["Vendors and partners"]:::ext
+    IMP["Impersonators"]:::ext
+    CH(["Email, phone, chat"]):::proc
+  end
+
+  subgraph STAFFZ["Staff"]
+    direction TB
+    MAK["Maker: requests a change or payment"]:::ext
+    CHK["Checker: approves"]:::ext
+    ADM["IT admins"]:::ext
+  end
+
+  subgraph TB2["TB2: Identity and help desk"]
+    direction TB
+    HD(["Help desk: password and MFA resets"]):::proc
+    IAM(["Identity + privileged access"]):::proc
+  end
+
+  subgraph TB3["TB3: Maker-checker workflow"]
+    direction TB
+    WF(["Approval workflow"]):::proc
+    VM[("Vendor master data")]:::store
+    CHG(["Change and access requests"]):::proc
+  end
+
+  subgraph TB4["TB4: Payment execution"]
+    direction TB
+    PAY(["Payment run / bank payment system"]):::proc
+  end
+
+  LOG[("Audit logs + SIEM")]:::store
+
+  VEN -->|"F1 requests"| CH
+  IMP -.->|"F1 lookalike requests"| CH
+  CH --> MAK
+  MAK -->|"F2 reset request"| HD
+  HD --> IAM
+  ADM -->|"F3 privileged access"| IAM
+  MAK -->|"F4 submit"| WF
+  CHK -->|"F4 approve"| WF
+  WF -->|"F5 update"| VM
+  WF --> CHG
+  VM -->|"F6 payee details"| PAY
+  WF -->|"F6 approved payments"| PAY
+  IAM -.->|"F7"| LOG
+  WF -.->|"F7"| LOG
