@@ -43,13 +43,13 @@ Housekeeping:
 
 ## Active entries
 
-Last checked: 21 December 2026. Re-check due: 8 January 2027.
+Last checked: 23 December 2026. Re-check due: 8 January 2027.
 
 ### Storm-3358 (AI-agent intrusions at lenders and payment firms)
 
 - **Confidence:** Confirmed
 - **First reported:** 2026-11-06
-- **Last checked:** 2026-12-21
+- **Last checked:** 2026-12-23
 - **What is reported:** Microsoft tracks Storm-3358 as a Cambodia-based, financially motivated intrusion cluster that began using the ARTEX framework against financial organizations in October 2026. Separately, a Flare researcher recovered the group's AI agent's own working logs from an exposed server: the agent broke into lenders and payment firms and changed payout settings, while human operators chose targets, supplied payout accounts and decided when money moved.
 - **Targets:** Mainly financial organizations in Southeast Asia, plus a smaller number of large financial organizations elsewhere (Microsoft). The recovered logs also mention lenders and payment firms in India, Nigeria, Mexico and Brazil, and an African bank group (Flare). No victim names here.
 - **How it gets in:** Scanning internet-facing systems (T1595.002) and exploiting web flaws such as server-side request forgery and anonymous file upload (T1190), then remote access tools for persistence. The end goal is moving money (T1657).
@@ -63,7 +63,7 @@ Last checked: 21 December 2026. Re-check due: 8 January 2027.
 
 - **Confidence:** Likely (the counts come from one vendor; the trend is supported by the Storm-3358 entry above)
 - **First reported:** 2026-12-10
-- **Last checked:** 2026-12-21
+- **Last checked:** 2026-12-23
 - **What is reported:** Group-IB counted AI-driven intrusions reaching 54 financial organizations between August and early December 2026, up from one in the first half of the year. Since September, three financially motivated groups reached 10 banks and 16 payment companies; Group-IB confirmed compromise at 6 banks and 9 payment companies. It also counts about 12,500 internet-facing servers running AI attack frameworks.
 - **Targets:** Banks, payment companies and lenders. Group-IB names no regions.
 - **How it gets in:** The weaknesses the tools check automatically: forgotten servers, unpatched devices, accounts without two-factor authentication (T1190, T1078), and payment API keys without limits.
@@ -77,7 +77,7 @@ Last checked: 21 December 2026. Re-check due: 8 January 2027.
 
 - **Confidence:** Confirmed for the malware; Likely for the Middle East and Africa campaign (one vendor)
 - **First reported:** March 2026 (tracked by Cleafy since then); Middle East and Africa campaign reported November 2026
-- **Last checked:** 2026-12-21
+- **Last checked:** 2026-12-23
 - **What is reported:** Mirax is an Android remote access trojan sold to a small number of affiliates as private malware-as-a-service. Once the victim grants Accessibility rights, operators can read the screen, intercept SMS codes, capture the lock-screen PIN and drive the victim's real banking app. Overlay templates are pushed from the attacker's server after install, and a built-in proxy makes the attacker's traffic come from the victim's phone. Group-IB confirmed thousands of infected phones of retail banking customers in the Middle East, Turkey and Africa (META) between March and September 2026, with more than 20 banks and wallets targeted and estimated losses in the millions of US dollars. Cleafy reported campaigns in Europe, spread through ads for fake sports streaming apps.
 - **Targets:** Retail banking and wallet customers. Group-IB does not name the META countries.
 - **How it gets in:** Ads inside or for streaming apps lead to a dropper installed outside the official store. Then accessibility abuse (T1453), overlays (T1417.002), SMS interception (T1636.004), remote control (T1663) and injected taps in the banking app (T1516). (Our mapping.)
@@ -91,7 +91,7 @@ Last checked: 21 December 2026. Re-check due: 8 January 2027.
 
 - **Confidence:** Confirmed
 - **First reported:** 2026-07-26 (leak site online)
-- **Last checked:** 2026-12-21
+- **Last checked:** 2026-12-23
 - **What is reported:** A data extortion group that takes data from Microsoft Dynamics 365 environments through misconfigured Power Pages portals, where table permissions let anonymous visitors read sensitive data through the portal's web API. It threatens to publish the data unless paid. There is no evidence of a software vulnerability; the cause is configuration. Fortra found that the group's data samples support its claims, and found over 10,000 potentially public Power Pages sites.
 - **Targets:** Multiple sectors, including financial services (FINRA). Fortra's review of the claimed victims shows government, education and airline organizations.
 - **How it gets in:** Anonymous access to an exposed web portal (T1190), bulk reads of business data (T1213), then extortion (T1657).
@@ -105,7 +105,7 @@ Last checked: 21 December 2026. Re-check due: 8 January 2027.
 
 - **Confidence:** Confirmed
 - **First reported:** January 2026 (Google); move to finance reported 2026-08-06
-- **Last checked:** 2026-12-21
+- **Last checked:** 2026-12-23
 - **What is reported:** A data extortion group that phones employees, often on their personal mobiles, pretending to be the IT help desk running an urgent security change. The victim is sent to a lookalike sign-in page that captures the password and MFA code, and the group then copies data out of Microsoft 365 and Okta with scripts. It hides its tracks by deleting password-reset and security-change notifications. It publishes under several extortion names (BlackFile, then Redact, Pink, Helix and Falcon). Google tracked about $10.7 million in Bitcoin paid to the group's wallets between January and May 2026.
 - **Targets:** In July 2026 Google saw it move to private equity firms, financial rating agencies and law firms, chosen for merger and litigation data. Intel 471 separately reported vishing and extortion against US hedge funds and investment managers early in 2026. No victim names here.
 - **How it gets in:** Voice phishing (T1566.004), an adversary-in-the-middle sign-in page (T1557), registering its own MFA factor (T1098.005), deleting notification emails (T1070.008), then bulk copying from cloud storage (T1530).
@@ -119,7 +119,7 @@ Last checked: 21 December 2026. Re-check due: 8 January 2027.
 
 - **Confidence:** Confirmed
 - **First reported:** 2023 (Resecurity, for the group); Egypt-themed campaigns reported in 2025
-- **Last checked:** 2026-12-21
+- **Last checked:** 2026-12-23
 - **What is reported:** A Chinese-speaking group that sells SMS phishing kits as a service. Dark Atlas found a cluster of fake domains imitating Egyptian service providers, including Fawry (payments), Egypt Post and Careem. DeXpose documented Egypt Post-themed text messages in May 2025 that led to a fake site asking for full card details to pay a small delivery fee. Group-IB's September 2026 analysis of one of the group's kits shows how a live operator watches each victim and pushes them through card, OTP and app-confirmation steps in real time.
 - **Targets:** Customers of Egyptian payment, postal and delivery brands, among many other countries. Card and OTP theft leads to fraud against the cardholder's bank.
 - **How it gets in:** Text messages with links to phishing sites (T1660, Mobile), which capture card data and one-time codes (T1056.003).
@@ -134,7 +134,7 @@ Last checked: 21 December 2026. Re-check due: 8 January 2027.
 
 - **Confidence:** Confirmed for the DDoS wave; Likely for the destructive attacks (one source)
 - **First reported:** 2026-03-03
-- **Last checked:** 2026-12-21
+- **Last checked:** 2026-12-23
 - **What is reported:** After US and Israeli strikes on Iran on 28 February 2026, pro-Iran hacktivist groups launched DDoS campaigns against government and financial targets across the Middle East. In Radware's count of DDoS claims in the first days, financial services were the second most targeted sector in the region (13.7%). SOCRadar counted 1,583 verified pro-Iran incidents up to 6 April, 144 of them against banks, insurers, exchanges, central banks and regulators in 14 countries; most (about 88%) were DDoS, and SOCRadar reports destructive attacks on financial targets from April.
 - **Targets:** Mainly Kuwait, Israel, Jordan and the Gulf states (Radware), plus Europe and Africa (SOCRadar). Egypt is not named in either source.
 - **How it gets in:** Mostly network flooding (T1498). Destructive attacks (T1485) and MuddyWater implants were also reported.

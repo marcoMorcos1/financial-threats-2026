@@ -2,7 +2,7 @@
 
 ### With a reference threat model
 
-**Author:** [your name] | **Version:** 1.0 | **Published:** 25 December 2026 | **License:** [CC BY 4.0](LICENSE)
+**Author:** Marco M. Morcos | **Version:** 1.0 | **Published:** 23 December 2026 | **License:** [CC BY 4.0](LICENSE)
 
 Built only from public sources. Every claim is cited in [sources.md](sources.md). No victim organizations are named.
 
